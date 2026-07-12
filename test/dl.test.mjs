@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { calculateDecouplingLevel } from '../src/dl.mjs';
+import { calculateDecouplingLevel, calculateGraphDecouplingLevel } from '../src/dl.mjs';
 
 function independentModules(count, size) {
   return Array.from({ length: count }, (_, moduleIndex) => ({
@@ -12,6 +12,13 @@ function independentModules(count, size) {
     filesBelow: 0,
   }));
 }
+
+test('calculates DL directly from an import graph', () => {
+  const result = calculateGraphDecouplingLevel({ a: ['b'], b: [] });
+
+  assert.equal(result.modules.length, 2);
+  assert.ok(result.value >= 0 && result.value <= 1);
+});
 
 for (const [count, size, expected] of [
   [25, 4, 100],

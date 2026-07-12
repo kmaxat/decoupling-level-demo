@@ -32,3 +32,13 @@ export function calculateDecouplingLevel(modules) {
     contributions,
   };
 }
+
+export function calculateGraphDecouplingLevel(input) {
+  const graph = input instanceof Map ? input : normalizeGraph(input);
+  const hierarchy = buildModules(graph);
+  return {
+    ...calculateDecouplingLevel(hierarchy.modules),
+    ...hierarchy,
+  };
+}
+import { buildModules, normalizeGraph } from './graph.mjs';
