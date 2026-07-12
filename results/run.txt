@@ -1,0 +1,22 @@
+madge chalk (source)
+  files=10 modules=10 layers=3 dl=70.00% pc=19.00%
+madge express (lib)
+  files=6 modules=6 layers=3 dl=33.33% pc=38.89%
+madge axios (lib)
+  files=61 modules=61 layers=12 dl=62.23% pc=13.33%
+madge redux (src)
+  files=17 modules=17 layers=6 dl=48.96% pc=22.84%
+madge fastify (lib)
+  files=28 modules=28 layers=5 dl=61.17% pc=17.09%
+madge webpack (lib)
+  files=620 modules=209 layers=9 dl=4.06% pc=66.11%
+madge eslint (lib)
+  files=378 modules=378 layers=14 dl=63.91% pc=4.75%
+madge vue-runtime-core (packages/runtime-core/src)
+  files=65 modules=4 layers=2 dl=37.20% pc=95.46%
+madge moment (src)
+  files=446 modules=428 layers=16 dl=75.72% pc=20.59%
+madge mmi-demo-broken (broken/src)
+  files=8 modules=5 layers=4 dl=12.50% pc=57.81%
+madge mmi-demo-fixed (fixed/src)
+  files=8 modules=8 layers=5 dl=12.50% pc=46.88%
