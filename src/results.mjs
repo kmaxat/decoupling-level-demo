@@ -19,3 +19,20 @@ function stable(value) {
 export function serializeResults(results) {
   return `${JSON.stringify(stable(results), null, 2)}\n`;
 }
+
+export function analyzeGraph(name, graph, metadata = {}) {
+  const dl = calculateGraphDecouplingLevel(graph);
+  const pc = calculatePropagationCost(graph);
+  return {
+    name,
+    ...metadata,
+    files: dl.totalFiles,
+    modules: dl.modules.length,
+    layers: dl.lastLayer + (dl.totalFiles === 0 ? 0 : 1),
+    dl: dl.value,
+    pc: pc.value,
+    graph,
+  };
+}
+import { calculateGraphDecouplingLevel } from './dl.mjs';
+import { calculatePropagationCost } from './pc.mjs';
