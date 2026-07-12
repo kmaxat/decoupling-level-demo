@@ -1,2 +1,2 @@
-import { loadPricing } from './pricing.js';
-export const formatItem = (item) => `${item.name}: ${loadPricing(item)}`;
+import { round } from './utils.js';
+export const money = (item) => `${round(item.price)} USD`;

@@ -8,7 +8,7 @@ import { analyzeGraph } from '../src/results.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-test('fixed MMI fixture has eight files and higher DL than broken', async () => {
+test('MMI fixtures expose the measured negative DL result', async () => {
   const brokenGraph = await graphFromDirectory(path.join(root, 'fixtures/mmi-demo/broken'));
   const fixedGraph = await graphFromDirectory(path.join(root, 'fixtures/mmi-demo/fixed'));
   const broken = analyzeGraph('mmi-demo-broken', brokenGraph, { release: 'fixture' });
@@ -16,5 +16,10 @@ test('fixed MMI fixture has eight files and higher DL than broken', async () => 
 
   assert.equal(broken.files, 8);
   assert.equal(fixed.files, 8);
-  assert.ok(fixed.dl > broken.dl);
+  assert.equal(broken.modules, 5);
+  assert.equal(fixed.modules, 8);
+  assert.equal(broken.dl, 0.125);
+  assert.equal(fixed.dl, 0.125);
+  assert.equal(broken.pc, 0.578125);
+  assert.equal(fixed.pc, 0.46875);
 });
